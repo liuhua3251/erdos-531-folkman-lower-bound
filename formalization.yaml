@@ -1,0 +1,212 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 531: Folkman's theorem and the Erdős–Spencer lower bound"
+  description: >-
+    A complete Lean 4 / Mathlib proof of two solved variants of Erdős Problem 531 recorded in
+    google-deepmind/formal-conjectures. The two-colour Folkman number F(k) is the least N such that
+    every two-colouring of {1, ..., N} contains k positive integers whose nonempty subset sums all
+    lie in {1, ..., N} and have the same colour. Folkman's theorem, that such an N exists, is
+    derived from Mathlib's formalization of Hindman's finite-sums theorem: a stream of positive
+    integers with monochromatic finite sums yields k integers with monochromatic subset sums, and a
+    compactness argument on the space of colourings of the natural numbers gives a finite N. The
+    Erdős–Spencer lower bound F(k) >= 2^(c k^2 / log k) is proved with c = 1/100 for all k >= 4096
+    by a first-moment count over all colourings of {1, ..., N}: each k-set is grouped by the size j
+    of a maximal dissociated subset, so that there are at most C(N, j) C(4^j, k) of them, and each
+    has at least max(k(k + 1)/2, 2^j - 1) distinct nonempty subset sums.
+  authors:
+    - "liuhua (GitHub: liuhua3251)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "liuhua (GitHub: liuhua3251)"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "05D40", "11B75"]
+
+sources:
+  - title: "Monochromatic sumsets"
+    authors:
+      - "Paul Erdős"
+      - "Joel Spencer"
+    id: "https://www.renyi.hu/~p_erdos/1989-11.pdf"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 50 (1989), 162–163"
+    relationship: "independently-proves"
+    note: >-
+      Proves F(k) >= 2^(c k^2 / log k) for an absolute constant c > 0, the statement recorded
+      upstream as erdos_531.variants.erdos_spencer. The Lean proof is a first-moment (random
+      colouring) argument written for this formalization, in which the k-sets are grouped by the
+      size of a maximal dissociated subset; it was not checked line by line against the paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Ramsey Theory (2nd edition)"
+    authors:
+      - "Ronald L. Graham"
+      - "Bruce L. Rothschild"
+      - "Joel H. Spencer"
+    type: "book"
+    location: "Wiley, New York (1990)"
+    relationship: "independently-proves"
+    note: >-
+      Standard reference for Folkman's theorem (also due to Sanders, and a consequence of Rado's
+      theorem), cited upstream for erdos_531.variants.folkman. The Lean proof derives it from
+      Hindman's theorem by a compactness argument and does not follow a particular proof in the
+      book.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Finite sums from sequences within cells of a partition of N"
+    authors:
+      - "Neil Hindman"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 17 (1974), 1–11"
+    relationship: "background"
+    note: >-
+      Hindman's finite-sums theorem, used through its Mathlib formalization
+      (Mathlib.Combinatorics.Hindman, Hindman.FS_partition_regular); Folkman's theorem is derived
+      from it here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An improved lower bound for Folkman's theorem"
+    authors:
+      - "József Balogh"
+      - "Sean Eberhard"
+      - "Bhargav Narayanan"
+      - "Andrew Treglown"
+      - "Adam Zsolt Wagner"
+    id: "arXiv:1703.02473"
+    type: "article"
+    location: "Bull. Lond. Math. Soc. 49 (2017), 745–747"
+    relationship: "background"
+    note: >-
+      Improves the lower bound to F(k) >= 2^(2^(k-1)/k), recorded upstream as
+      erdos_531.variants.bentw; that bound is not formalized here. Cited upstream for the
+      definition of F(k) in which the subset sums must lie in {1, ..., N}.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 531"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/531"
+    type: "web page"
+    location: "https://www.erdosproblems.com/531"
+    relationship: "background"
+    note: >-
+      Poses the problem of estimating the two-colour Folkman number F(k).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8743"
+    relationship: "builds-on"
+    note: >-
+      The two advertised theorems and the definitions they use (SubsetSumsMonochromatic, Forces, F)
+      are copied verbatim, in name and type, from FormalConjectures/ErdosProblems/531.lean as added
+      by this pull request (commit f87a6256f9f9506ac851503c2c37daae326514de), where the statements
+      are recorded as research solved with sorry. A local check recompiles the proof against
+      formal-conjectures (Lean and Mathlib v4.33.1) and proves type_of% of both upstream
+      declarations.
+  - id: "https://github.com/rjwalters/lean-genius/blob/34ea16feafa69e30bb0f6d28b3917759f053e751/proofs/Proofs/Erdos531Problem.lean"
+    relationship: "independent"
+    note: >-
+      The lean-genius aggregator contains a separate machine-generated, sorry-free proof of
+      Folkman's theorem for a variant definition of F(k) in which the elements of A, rather than
+      their sum, are bounded by N (via Mathlib's Hindman theorem, block sums and
+      Finset.rado_selection). It assumes the Balogh–Eberhard–Narayanan–Treglown–Wagner lower bound
+      as an axiom and does not prove the Erdős–Spencer bound. It was found by a prior-work search
+      after this development was written and was not consulted or used.
+
+status:
+  scope: >-
+    Proves erdos_531.variants.folkman and erdos_531.variants.erdos_spencer exactly as recorded in
+    formal-conjectures, without sorry, native_decide or custom axioms. The Erdős–Spencer statement
+    is proved with the explicit constant c = 1/100 for every k >= 4096; the library also proves the
+    integer form 2^(k floor(k / (8 (floor(log2 k) + 1)))) < F(k) for k >= 4096
+    (Folkman.two_pow_lowerExp_lt_F). The open question erdos_531 (the order of growth of F(k)) and
+    the stronger lower bound of Balogh, Eberhard, Narayanan, Treglown and Wagner
+    (erdos_531.variants.bentw) are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos531.erdos_531.variants.folkman"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Erdos531.erdos_531.variants.erdos_spencer"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) as a coding agent in a local Lean 4 / Mathlib project, compiling with
+        lake and lean one process at a time, under the direction of the maintainer, who chose the
+        problem, set the environment and safety constraints, and reviewed the result. The project was
+        scaffolded and checked with palomar-kit (init, check --full, typeof).
+      cost:
+        wall_time: "one working session on 2026-12-01"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac with 8 GB of memory"
+      prompting_notes: >-
+        The maintainer asked for a feasibility assessment first (whether Mathlib provides
+        van der Waerden, Hales–Jewett or Hindman-type theorems) and then for both solved variants
+        without sorry. The agent found Hindman's theorem in Mathlib, derived the proof plan on paper
+        (Hindman plus compactness for Folkman's theorem; a first-moment count grouped by dissociated
+        bases for the lower bound), prototyped each part against both Lean versions, and wrote the
+        development. The statements were kept verbatim from formal-conjectures.
+  spend_usd: "subscription-based"
+  notes: >-
+    AI-assisted formalization under human direction. Checked with lake --wfail build, #print axioms,
+    a pp.all comparison of the Challenge and Solution declarations, lake comparator with the Lean,
+    NanoDa and con-ron kernels, and a type_of% transfer to formal-conjectures (Lean v4.33.1).
+
+fidelity:
+  divergences: >-
+    None known. The Challenge declarations match FormalConjectures/ErdosProblems/531.lean of
+    formal-conjectures pull request #8743 (commit f87a6256) verbatim in namespace, name and type;
+    only the formal-conjectures attributes (category and AMS tags) are omitted. As upstream, F k is
+    defined with sInf, so the lower bound is meaningful only together with Folkman's theorem, which
+    is proved here and used in its proof.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Self-assessed. The statements were compared with formal-conjectures pull request #8743, and the
+    proof was checked mechanically as described above. No independent human referee has reviewed
+    the formalization.
+
+alignment:
+  namespace: "Erdos531"
+  statements:
+    - source: "Folkman's theorem [GRS90]; formal-conjectures ErdosProblems/531.lean"
+      lean: "Erdos531.erdos_531.variants.folkman"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every k there is N such that every two-colouring of {1, ..., N} has k positive integers
+        with total sum at most N whose nonempty subset sums all have the same colour.
+    - source: "Erdős–Spencer lower bound [ErSp89]; formal-conjectures ErdosProblems/531.lean"
+      lean: "Erdos531.erdos_531.variants.erdos_spencer"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        There is c > 0 with F(k) >= 2^(c k^2 / log k) for all large k; proved with c = 1/100 and
+        k >= 4096.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib, in particular Mathlib's formalization of Hindman's theorem
+  (Mathlib.Combinatorics.Hindman) and its subset-sum bound
+  (Finset.card_succ_choose_two_lt_card_subsetSum_of_pos). The statements and definitions are taken
+  from Google DeepMind's formal-conjectures repository (Apache-2.0), and the repository layout and
+  CI scripts follow the Palomar Registry template (Apache-2.0).

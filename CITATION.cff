@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Erdős Problem 531 in Lean 4: Folkman's theorem and the Erdős–Spencer lower bound"
+type: software
+authors:
+  - name: "liuhua"
+license: Apache-2.0
+repository-code: "https://github.com/liuhua3251/erdos-531-folkman-lower-bound"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Erdős problems
+  - Folkman's theorem
+  - Hindman's theorem
+  - monochromatic subset sums
+  - probabilistic method
+  - formal verification
